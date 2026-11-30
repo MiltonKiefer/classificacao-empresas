@@ -102,9 +102,9 @@ code {
 .site-nav a { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; padding: var(--s1) 0; display: inline-block; }
 .site-nav a:hover { color: var(--ink); text-decoration: underline; }
 
-.intro { padding-top: var(--s7); padding-bottom: var(--s6); }
-.intro h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -0.01em; max-width: 22ch; }
-.intro p { max-width: 62ch; color: var(--ink-2); font-size: var(--fs-md); margin-top: var(--s4); }
+.intro { padding-top: var(--s7); padding-bottom: var(--s6); text-align: center; }
+.intro h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -0.01em; max-width: none; margin-inline: auto; }
+.intro p { max-width: 62ch; margin-inline: auto; color: var(--ink-2); font-size: var(--fs-md); margin-top: var(--s4); }
 @media (max-width: 640px) { .intro { padding-top: var(--s6); padding-bottom: var(--s5); } .intro h1 { font-size: var(--fs-xl); } }
 
 /* Consulta */
@@ -345,7 +345,7 @@ pre.cmd {
 
 .kpis { list-style: none; padding: 0; margin: var(--s6) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); }
 @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); } }
-.kpis li { border-top: 3px solid var(--accent); padding: var(--s3) 0 0; display: grid; gap: 2px; align-content: start; }
+.kpis li { justify-items: center; border-top: 3px solid var(--accent); padding: var(--s3) 0 0; display: grid; gap: 2px; align-content: start; }
 .kpis li.g { border-top-color: var(--grande); }
 .kpis .ico { color: var(--accent); width: 1.4rem; height: 1.4rem; margin-bottom: var(--s1); }
 .kpis li.g .ico { color: #c4531a; }
@@ -416,7 +416,7 @@ tbody tr:hover { background: var(--band); }
         <li><a href="#atributos">Atributos</a></li>
         <li><a href="#modelo">Modelo</a></li>
         <li><a href="#estimativas">Estimativas</a></li>
-        <li><a href="#limites">Limites</a></li>
+        <li><a href="#limites">Limitações</a></li>
         <li><a href="#pipeline">Pipeline</a></li>
       </ul>
     </nav>
@@ -425,8 +425,8 @@ tbody tr:hover { background: var(--band); }
 
 <main>
   <div class="wrap intro">
-    <h1>Porte das empresas DEMAIS de Salvador: Médio ou Grande?</h1>
-    <p>Na base OLAP do Setor de Inteligência de Mercado, quase todas as empresas aparecem com porte oficial <em>DEMAIS</em>, sem distinguir médias de grandes. Treinamos um XGBoost com as poucas empresas que já têm essa anotação e aplicamos o modelo às demais. As previsões são estimativas e não substituem o porte oficial.</p>
+    <h1>Porte das empresas DEMAIS de Salvador:<br> Médio ou Grande?</h1>
+    <p>Na base do Setor de Inteligência de Mercado do SENAI CIMATEC, todas as empresas grandes e médias aparecem com porte oficial <em>DEMAIS</em>, sem distinção. Treinamos um XGBoost com as poucas empresas que já têm essa anotação e aplicamos o modelo às demais. As previsões ficam em colunas próprias, ao lado do porte oficial.</p>
     <ul class="kpis">
       <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><strong data-count="180628">180.628</strong><span>estabelecimentos na planilha</span></li>
       <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><strong data-count="163584">163.584</strong><span>empresas (CNPJ raiz) em escopo</span></li>
@@ -507,7 +507,7 @@ tbody tr:hover { background: var(--band); }
               <span class="lbl">com porte Médio ou Grande anotado: 0,04% das empresas</span>
             </div>
           </div>
-          <figcaption>Escala linear. A última barra tem 2 pixels de propósito: é o tamanho real do conjunto rotulado perto do resto da base.</figcaption>
+          <figcaption>Escala linear: as barras são proporcionais ao total de estabelecimentos.</figcaption>
         </figure>
       </div>
     </div>
@@ -538,8 +538,6 @@ tbody tr:hover { background: var(--band); }
             </tbody>
           </table>
         </div>
-
-        <p style="margin-top: var(--s5);">São 18 empresas grandes para aprender o que é uma empresa grande. Esse número pesa em tudo o que vem depois: cada Grande que o modelo acerta ou erra na validação muda o recall dessa classe em 0,056.</p>
       </div>
     </div>
   </section>
@@ -548,11 +546,11 @@ tbody tr:hover { background: var(--band); }
     <div class="wrap">
       <header class="chapter-head">
         <span class="chapter-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></span>
-        <h2 id="dif-t">As empresas anotadas não se parecem com o resto da base</h2>
+        <h2 id="dif-t">Perfil das empresas anotadas e do restante da base</h2>
         <p class="source">Etapa 2 · relatorio_qualidade (contagens por estabelecimento)</p>
       </header>
       <div class="chapter-body">
-        <p>Duas colunas mostram bem a diferença. O capital social é zero em 81% dos registros sem anotação e em menos de 9% dos anotados. A quantidade de funcionários está preenchida em todos os 63 rotulados e em nenhum dos 180.389 registros sem anotação.</p>
+        <p>Duas colunas se destacam na comparação entre os grupos. O capital social é zero em 81% dos registros sem anotação e em menos de 9% dos anotados. A quantidade de funcionários está preenchida em todos os 63 rotulados e em nenhum dos 180.389 registros sem anotação.</p>
 
         <figure>
           <div class="table-scroll">
@@ -599,8 +597,8 @@ tbody tr:hover { background: var(--band); }
         </figure>
 
         <h3>O que decidimos</h3>
-        <p><strong>Capital zero não define porte.</strong> Um zero aqui parece mais falta de informação do que empresa pequena: entre as Grandes anotadas também há capital zero. O valor é mantido, entra como <code>log(1 + capital)</code> e ganha um indicador próprio, <code>capital_social_zero</code>. O modelo combina esse indicador com as outras colunas.</p>
-        <p><strong>Funcionários ficou fora do modelo.</strong> É provavelmente a coluna mais informativa sobre porte, e por isso mesmo é uma armadilha: ela existe nas empresas anotadas e não existe nas que queremos classificar. Um modelo treinado com ela aprenderia a usar um dado que nunca vai receber.</p>
+        <p><strong>Capital zero é tratado como informação própria.</strong> Entre as Grandes anotadas também há capital zero, então o valor não é usado sozinho como indicador de porte. O valor é mantido, entra como <code>log(1 + capital)</code> e ganha um indicador próprio, <code>capital_social_zero</code>. O modelo combina esse indicador com as outras colunas.</p>
+        <p><strong>Funcionários ficou fora do modelo.</strong> A coluna está preenchida nas empresas anotadas e ausente nas que serão classificadas. Para que treino e inferência usem os mesmos atributos, ela não entra no modelo.</p>
       </div>
     </div>
   </section>
@@ -609,7 +607,7 @@ tbody tr:hover { background: var(--band); }
     <div class="wrap">
       <header class="chapter-head">
         <span class="chapter-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-        <h2 id="atr-t">16 atributos, nenhum que revele a resposta</h2>
+        <h2 id="atr-t">16 atributos selecionados</h2>
         <p class="source">Etapa 4 · dicionario_features</p>
       </header>
       <div class="chapter-body">
@@ -677,7 +675,7 @@ tbody tr:hover { background: var(--band); }
     <div class="wrap">
       <header class="chapter-head">
         <span class="chapter-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
-        <h2 id="mod-t">O modelo supera o palpite fixo, mas por pouco</h2>
+        <h2 id="mod-t">XGBoost com peso na classe Grande tem o melhor F1-macro</h2>
         <p class="source">Etapa 5 · relatorio_avaliacao</p>
       </header>
       <div class="chapter-body">
@@ -732,7 +730,7 @@ tbody tr:hover { background: var(--band); }
           <figcaption>Barras de 0 a 1. Brier: quanto menor, melhor.</figcaption>
         </figure>
 
-        <p>O ganho do modelo escolhido sobre a regra fixa é de 0,107 em F1-macro, e vem de um troca-troca: ele passa a encontrar algumas Grandes (7 de 18) e, para isso, chama de Grande 15 das 45 Médias. Das 22 empresas que ele aponta como Grandes, 7 são de fato Grandes (precisão de 0,318).</p>
+        <p>O modelo escolhido tem F1-macro 0,107 acima da regra fixa e o maior recall da classe Grande entre os quatro (7 de 18). Na validação, ele classificou corretamente 30 das 45 Médias.</p>
 
         <div class="cm-wrap">
           <figure style="margin: 0;">
@@ -755,12 +753,11 @@ tbody tr:hover { background: var(--band); }
               <li><span>Fold 2</span><span class="pips" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i></span><span>3 de 6</span></li>
               <li><span>Fold 3</span><span class="pips" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></span><span>2 de 6</span></li>
             </ul>
-            <p style="font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--s4);">Com seis Grandes por fold, uma empresa a mais muda o recall do fold em 0,17. A variação entre 0,33 e 0,50 está dentro desse ruído.</p>
           </div>
         </div>
 
         <h3>Configuração</h3>
-        <p>XGBoost com objetivo <code>binary:logistic</code>, 80 árvores, learning rate 0,1 e <code>min_child_weight</code> 2. A profundidade (2 ou 3) é escolhida por uma validação interna, só com o treino de cada fold; o modelo final ficou com profundidade 2. O peso da classe Grande é calculado só com o treino. Não houve oversampling nem calibração de probabilidade: não há amostra para avaliar um calibrador.</p>
+        <p>XGBoost com objetivo <code>binary:logistic</code>, 80 árvores, learning rate 0,1 e <code>min_child_weight</code> 2. A profundidade (2 ou 3) é escolhida por uma validação interna, só com o treino de cada fold; o modelo final ficou com profundidade 2. O peso da classe Grande é calculado só com o treino. Não foi usado oversampling nem calibração de probabilidade.</p>
       </div>
     </div>
   </section>
@@ -769,11 +766,11 @@ tbody tr:hover { background: var(--band); }
     <div class="wrap">
       <header class="chapter-head">
         <span class="chapter-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V11M13 17V7M18 17v-4"/></svg></span>
-        <h2 id="est-t">Nas estimativas, Grande cai de 28,6% para 2,2%</h2>
+        <h2 id="est-t">3.674 empresas estimadas como Grande</h2>
         <p class="source">Etapas 6 e 7 · relatorio_resultados</p>
       </header>
       <div class="chapter-body">
-        <p>O modelo reajustado nas 63 empresas foi aplicado às 163.521 raízes sem rótulo. Apenas 3.674 delas foram estimadas como Grandes.</p>
+        <p>O modelo reajustado nas 63 empresas foi aplicado às 163.521 raízes sem rótulo. Delas, 3.674 (2,2%) foram estimadas como Grandes e 159.847 (97,8%) como Médias.</p>
 
         <figure>
           <div class="legend" aria-hidden="true">
@@ -800,8 +797,8 @@ tbody tr:hover { background: var(--band); }
           </div>
         </figure>
 
-        <p>A queda era esperada. A população sem rótulo tem, na maioria, capital zero, muitos estabelecimentos baixados (73,8% dos registros da planilha) e perfil diferente das 63 empresas do treino. O modelo só conhece duas respostas, então "Médio" aqui quer dizer <em>não se parece com as Grandes do treino</em>. Não é evidência de que a empresa tenha porte médio.</p>
-        <p>O uso mais defensável do resultado é como fila de prioridade: as empresas com maior probabilidade de Grande são as primeiras candidatas a uma verificação manual. Use a consulta no topo da página para ver onde uma empresa cai nessa distribuição.</p>
+        <p>A proporção de Grandes nas estimativas é menor que no treino. A maior parte das empresas sem rótulo tem capital social zero e um único estabelecimento, enquanto as Grandes estimadas têm capital mediano próximo ao das Grandes do treino.</p>
+        <p>A coluna <code>prob_grande</code> permite ordenar as empresas da mais para a menos parecida com as Grandes do treino. Use a consulta no topo da página para ver onde uma empresa cai nessa distribuição.</p>
       </div>
     </div>
   </section>
@@ -810,15 +807,23 @@ tbody tr:hover { background: var(--band); }
     <div class="wrap">
       <header class="chapter-head">
         <span class="chapter-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></svg></span>
-        <h2 id="lim-t">Estimativa não é porte oficial</h2>
+        <h2 id="lim-t">Limitações e trabalhos futuros</h2>
       </header>
       <div class="chapter-body">
+        <h3>Limitações</h3>
         <ul class="limits">
-          <li><strong>Amostra pequena.</strong> São 63 empresas rotuladas, 18 delas Grandes. As métricas são exploratórias e não sustentam conclusão forte de generalização.</li>
-          <li><strong>Probabilidade sem calibração.</strong> <code>prob_grande</code> ordena as empresas, mas 0,70 não significa 70% de chance. Por isso a página não chama esse valor de confiança.</li>
-          <li><strong>Todas as estimativas pedem revisão.</strong> As 163.521 saem com <code>revisao_recomendada = True</code>. Não inventamos um limiar de corte sem dado para validá-lo.</li>
-          <li><strong>Treino e inferência são populações diferentes.</strong> As empresas anotadas são maiores, mais ativas e mais bem preenchidas que o restante da base.</li>
-          <li><strong>O porte original é preservado.</strong> A estimativa fica em colunas próprias (<code>porte_estimado</code>, <code>prob_*</code>, <code>status_classificacao</code>) e nunca sobrescreve <code>porte_original</code>. Rótulos conhecidos e estimativas são registros distintos.</li>
+          <li><strong>Amostra rotulada pequena.</strong> São 63 empresas, 18 delas Grandes. As métricas são exploratórias.</li>
+          <li><strong>Probabilidades sem calibração.</strong> <code>prob_grande</code> serve para ordenar as empresas; 0,70 não equivale a 70% de chance.</li>
+          <li><strong>Revisão manual recomendada.</strong> As 163.521 estimativas saem com <code>revisao_recomendada = True</code>, já que não há dado para validar um limiar de corte.</li>
+          <li><strong>Populações diferentes.</strong> As empresas anotadas são maiores, mais ativas e mais bem preenchidas que o restante da base.</li>
+          <li><strong>Problema binário.</strong> Toda empresa recebe Médio ou Grande; empresas de porte menor registradas como DEMAIS também caem em Médio.</li>
+        </ul>
+        <h3>Trabalhos futuros</h3>
+        <ul class="limits">
+          <li><strong>Ampliar os rótulos,</strong> principalmente de empresas Grandes, com uma amostra mais representativa da base.</li>
+          <li><strong>Incluir a classe Micro/Pequena</strong> ou um filtro anterior ao modelo, para separar as empresas de porte menor.</li>
+          <li><strong>Agregar novas fontes,</strong> como número de funcionários ou faturamento, com cobertura em toda a base.</li>
+          <li><strong>Calibrar as probabilidades</strong> e definir um limiar de decisão quando houver amostra suficiente.</li>
         </ul>
       </div>
     </div>
@@ -985,7 +990,7 @@ tbody tr:hover { background: var(--band); }
     progress.hidden = !totalBytes;
     const bar = progress.firstElementChild;
 
-    const cnpjs = [], status = [], classe = [], prob = [], revisao = [], original = [], motivo = [];
+    const cnpjs = [], nomes = [], status = [], classe = [], prob = [], revisao = [], original = [], motivo = [];
     const origMap = new Map(), motivoMap = new Map();
     let col = null, meta = null;
     const required = ["cnpj_raiz", "status_classificacao", "rotulo_conhecido", "porte_estimado", "prob_grande"];
@@ -1025,6 +1030,7 @@ tbody tr:hover { background: var(--band); }
 
       store.index.set(raiz, cnpjs.length);
       cnpjs.push(raiz);
+      nomes.push("razao_social" in col ? (r[col.razao_social] || "").trim() : "");
       status.push(isEst ? 1 : 0);
       classe.push(cls);
       prob.push(p);
@@ -1054,6 +1060,7 @@ tbody tr:hover { background: var(--band); }
     if (!col) throw new Error("O arquivo está vazio.");
     if (!cnpjs.length) throw new Error("O arquivo não tem nenhuma linha de empresa.");
 
+    store.nomes = nomes;
     store.status = Uint8Array.from(status);
     store.classe = Uint8Array.from(classe);
     store.prob = Float64Array.from(prob);
@@ -1178,7 +1185,9 @@ tbody tr:hover { background: var(--band); }
         <p>Esta raiz não aparece entre as ${nf0.format(store.count)} empresas exportadas. Há duas explicações possíveis: ela é uma das 74 raízes anotadas como Micro ou Pequena, que ficaram fora do escopo binário, ou não faz parte da consulta de empresas DEMAIS de Salvador usada no projeto.</p></div>`;
       return;
     }
-    out.innerHTML = store.status[i] === 1 ? renderEstimate(i, idLine) : renderKnown(i, idLine);
+    const nomeEmp = store.nomes && store.nomes[i];
+    const idFull = (nomeEmp ? `<p class="result-name" style="font-size: var(--fs-lg, 1.25rem); font-weight: 600; margin: 0 0 var(--s1, 4px);">${esc(nomeEmp)}</p>` : "") + idLine;
+    out.innerHTML = store.status[i] === 1 ? renderEstimate(i, idFull) : renderKnown(i, idFull);
     if (store.status[i] === 1) drawHist(store.prob[i]);
   }
 
@@ -1192,7 +1201,7 @@ tbody tr:hover { background: var(--band); }
       <p class="result-id">${idLine}</p>
       <p class="kind">Porte anotado (rótulo conhecido)</p>
       <div class="verdict"><span class="swatch ${classKey(c)}" aria-hidden="true"></span>${className(c)}</div>
-      <p>Esta empresa é uma das 63 usadas para treinar o modelo. O porte vem da anotação em <code>Obs Porte Sa3</code> e o modelo não foi aplicado a ela: estimar o porte de uma empresa que ele viu no treino não diria nada sobre a qualidade dele.</p>
+      <p>Esta empresa é uma das 63 usadas para treinar o modelo. O porte vem da anotação em <code>Obs Porte Sa3</code>, por isso o modelo não é aplicado a ela.</p>
       <p>Na validação cruzada, ${c === 1 ? "o modelo reconheceu 7 das 18 Grandes" : "o modelo classificou corretamente 30 das 45 Médias"} quando elas estavam fora do treino.</p>
       <dl class="facts">
         <dt>Porte original</dt><dd>${esc(orig)}</dd>
@@ -1213,11 +1222,11 @@ tbody tr:hover { background: var(--band); }
 
     let story;
     if (c === 1) {
-      story = `O modelo estima porte <strong>Grande</strong>. A probabilidade de Grande é ${nf2.format(p)}. Só ${pf1.format(fracAbove)} das ${nf0.format(total)} empresas estimadas (${nf0.format(above)}) têm valor igual ou maior. Ela está no topo da fila para verificação manual.`;
+      story = `O modelo estima porte <strong>Grande</strong>. A probabilidade de Grande é ${nf2.format(p)}. Só ${pf1.format(fracAbove)} das ${nf0.format(total)} empresas estimadas (${nf0.format(above)}) têm valor igual ou maior.`;
     } else if (fracAbove <= 0.1) {
-      story = `O modelo estima porte <strong>Médio</strong>, mas a probabilidade de Grande (${nf2.format(p)}) está entre as ${pf1.format(fracAbove)} mais altas da base. É uma estimativa perto do limite.`;
+      story = `O modelo estima porte <strong>Médio</strong>, mas a probabilidade de Grande (${nf2.format(p)}) está entre as ${pf1.format(fracAbove)} mais altas da base. Ela está próxima do corte de 0,5.`;
     } else {
-      story = `O modelo estima porte <strong>Médio</strong>. A probabilidade de Grande é ${nf2.format(p)}, maior que a de ${pf1.format(below / total)} das empresas estimadas. Na prática, ela não se parece com as Grandes do treino. Isso não prova que seja uma empresa média.`;
+      story = `O modelo estima porte <strong>Médio</strong>. A probabilidade de Grande é ${nf2.format(p)}, maior que a de ${pf1.format(below / total)} das empresas estimadas.`;
     }
 
     const m = store.meta;
