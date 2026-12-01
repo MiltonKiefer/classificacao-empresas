@@ -17,6 +17,7 @@ from src.labeling.prepare_labels import (
 
 COLUNAS_RESULTADO = [
     "cnpj_raiz",
+    "razao_social",
     "porte_original",
     "rotulo_conhecido",
     "porte_estimado",
@@ -147,9 +148,15 @@ def montar_resultado_final(empresas: pd.DataFrame, previsoes: pd.DataFrame) -> p
     estimativas = previsoes.copy()
     estimativas["rotulo_conhecido"] = pd.NA
     resultado = pd.concat([conhecidos, estimativas], ignore_index=True)
+    if "razao_social" in em_escopo.columns:
+        nomes = em_escopo.set_index("cnpj_raiz")["razao_social"]
+        resultado["razao_social"] = resultado["cnpj_raiz"].map(nomes)
+    else:
+        resultado["razao_social"] = pd.NA
     resultado = resultado.loc[:, COLUNAS_RESULTADO]
     for coluna in (
         "cnpj_raiz",
+        "razao_social",
         "porte_original",
         "rotulo_conhecido",
         "porte_estimado",
